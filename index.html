@@ -1,263 +1,3 @@
-
-Conversation with Gemini
-請修改工作經歷中 AUO的”2006-2013”的工作年份與Taiwan標籤，他與其他兩個工作經驗的內容格式不符合，請更改為一致性，並切更新檔案
-
-已為您統一調整 AUO Corporation（以及 Wistron Corporation）的工作年份與 Taiwan 標籤排版與樣式，並輸出更新後的 HTML 檔案：
-
-HTML icon
-vincent_su_sr_manager_of_strategic_sourcing_final-v3
- HTML 
-本次修改重點
-修正 AUO 標籤換行跑版問題
-
-原本 AUO 卡片的職稱（Product Manager / Senior Engineer）較長，導致右側的 2006 – 2013 與 Taiwan 標籤被擠壓換行到下方，與 Wacom、Wistron 置於右上角的配置不一致。
-
-已調整標題列彈性排版（加入 min-w-0 與 shrink-0），讓 2006 – 2013 與 Taiwan 穩定固定於卡片右上角，與 Wacom、Wistron 完全對齊。
-
-統一三段經歷的標籤樣式與地標圖示
-
-為 AUO 與 Wistron 的 Taiwan 標籤補上與 Wacom 一致的藍色定位圖示（<i class="fa-solid fa-location-dot ..."></i>），並統一使用 inline-flex items-center whitespace-nowrap 圓角膠囊樣式，使三家公司的視覺格式完全一致。
-
-
-vincent_su_sr_manager_of_strategic_sourcing_final-v2.html
-請確認為何上方功能鍵”About”, “Experience”, “Skills”為何會失效
-
-上方導覽列的 About、Experience、Skills 之所以失效並出現 ERR_FILE_NOT_FOUND（「無法存取你的檔案」），是因為您在瀏覽器預覽先前的暫存檔時，使用了瀏覽器的「另存新檔（網頁，完整 / Web Page, Complete）」功能將頁面儲存為 index.html。   
-index.html
-+ 1
-
-這個動作導致程式碼中產生了兩個問題：
-
-頁內跳轉連結被改寫為失效的 macOS 暫存路徑（主要原因）
-瀏覽器在另存新檔時，將原本正確的頁內錨點 href="#about"、href="#experience"、href="#skills"，強制改寫成指向本機暫存資料夾的絕對路徑：
-file:///private/var/folders/sm/.../vincent_su_sr_manager_of_strategic_sourcing_final-v3.html#about
-當您點擊這三個按鍵時，瀏覽器會嘗試前往該已刪除或無權限存取的暫存路徑，進而跳出 ERR_FILE_NOT_FOUND 錯誤畫面。   
-index.html
-+ 1
-
-外部樣式與圖示資源被改寫為本機子資料夾
-「網頁，完整」同時將原本的 Tailwind CSS、FontAwesome 圖示與 Google Fonts 線上 CDN 連結，改寫成 ./Vincent Su - Sr. Manager of Strategic Sourcing_files/...。若直接將這份 index.html 上傳至 GitHub Pages，會因缺少對應的 _files 資料夾而導致版面與圖示跑版。   
-index.html
-
-已修復的乾淨版 HTML 檔案
-我已為您還原為未經瀏覽器改寫的原始乾淨版程式碼（保留完整的 Wacom、Wistron、AUO 內嵌背景圖與最新排版，並恢復 href="#about"、href="#experience"、href="#skills" 及線上 CDN 連結），請直接點擊下方檔案下載：
-
-HTML icon
-portfolio_index
- HTML 
-正確使用與驗證步驟
-直接下載並重新命名：點擊上方 portfolio_index.html 下載後，直接在 Finder 中將檔名改為 index.html（請勿在開啟網頁後再按瀏覽器的「另存新檔」覆蓋檔案）。
-
-本機功能驗證：雙擊開啟該 index.html，依序點擊導覽列的 About、Experience、Skills，確認頁面能平滑捲動至對應區塊，且網址列後方只會加上 #about、#experience、#skills，不會再出現 ERR_FILE_NOT_FOUND。   
-截圖 2026-11-29 17.37.40.png
-
-部署至 GitHub Pages：確認無誤後，直接將此單一 index.html 上傳覆蓋 GitHub repository 中的舊檔即可正常運作。
-
-請將index.html內容的”Digitalization”改寫成附件1的精簡內容
-
-已將 index.html 中原本的 Digitalization 卡片，依照附件 1 的重點精簡改寫為 Contribution & Achievement，請點擊下方檔案下載：
-
-HTML icon
-index
- HTML 
-本次修改內容摘要
-將「Digitalization」改寫為精簡版「Contribution & Achievement」
-
-Contribution：整合開發 14 項產品、30 個專案與 60+ 個衍生 SKU，以及每年管理 USD $40M–$90M 採購金額並貢獻 $450M–$600M 營收之關鍵數據。   
-截圖 2026-11-29 17.40.19.png
-
-Achievement：精簡呈現推動 China+1 生產策略（將關稅成本自 25% 降至 6%–7%），以及每年主導 3–4 個專案、橫跨 50–80 個品類與每份 BOM 500–2,000 項零件監控的核心成果。   
-截圖 2026-11-29 17.40.19.png
-
-關鍵數字均比照左側 Cost Efficiency 卡片採用深色粗體標示，維持三欄卡片視覺比例與版面一致性。   
-portfolio_index.html
-
-保留乾淨可部署的程式碼結構
-
-基於先前修復後的乾淨版本進行更新，導覽列的 About、Experience、Skills 頁內跳轉連結、線上 CDN 樣式，以及 Wacom / Wistron / AUO 三張內嵌背景圖皆完整保留，下載後可直接雙擊預覽或上傳至 GitHub Pages 使用。
-
-
-portfolio_index.html
-此版“Contribution & Achievement”的內容太多了，請再精簡其內容，並且考量其他兩個並排圖卡，內容的高度要對其前面兩個卡片高度，這樣才美觀
-
-已將 Contribution & Achievement 卡片再進一步精簡為單一段落，使其行數與左側兩張卡片（Cost Efficiency、CPSM Certification）完全對齊，不再撐高整排圖卡高度：
-
-HTML icon
-index
- HTML 
-三張並排卡片的文字長度與高度對照
-Cost Efficiency（117 字元／約 3 行）：   
-index.html
-
-Consistently achieved 0.5%~3% product profitability increase annually through strategic sourcing.
-
-CPSM Certification（98 字元／約 3 行）：   
-index.html
-
-Completed CPSM/CPSD training program by ISM (2025), demonstrating top-tier supply chain expertise.
-
-Contribution & Achievement（91 字元／約 3 行）：
-
-Drove $450M–$600M revenue across 30 projects (60+ SKUs) and cut tariffs from 25% to 6%–7%.   
-截圖 2026-11-29 17.40.19.png
-
-三張卡片目前皆採用相同的 <p> 單段落結構與 3 行內文高度，在桌面版並排瀏覽與匯出 PDF 時都能維持整齊一致的視覺比例。   
-index.html
-
-請教我如何從Github此頁面中，生效我的網頁
-
-要讓這份網站正式上線，您需要在這個 GitHub 儲存庫（Repository）中開啟 GitHub Pages 功能。   
-截圖 2026-11-29 17.49.16.png
-
-不過在啟用前，有一個重要細節需要先提醒您：您隨附的 index.html（即 29 分鐘前上傳的那份檔案）仍是透過瀏覽器「另存新檔（網頁，完整）」儲存的版本，裡面的樣式連結（./index_files/...）與導覽列連結（file:///private/var/...）都指向本機暫存路徑。若直接以此檔案發布，網頁會出現版面跑版且導覽列按鈕無法點擊的情況。   
-截圖 2026-11-29 17.49.16.png
-+ 1
-
-請先下載下方這份已修復的乾淨版檔案，再依照步驟將它更新到 GitHub 並開啟網頁發布：
-
-HTML icon
-clean_index
- HTML 
-1
-將下載的檔案重新命名為 index.html
-本機準備
-點擊上方 clean_index.html 下載至電腦後，直接在 Finder 中將檔名改為小寫的 index.html（請勿用瀏覽器開啟後再按「另存新檔」）。
-Verification: Finder 中確認檔案名稱為 index.html，且旁邊沒有多出 index_files 資料夾。
-
-2
-覆蓋上傳乾淨版的 index.html 至 GitHub
-1 分鐘
-回到您截圖中的 GitHub 頁面，點擊檔案列表右上方的 Add file 按鈕並選擇 Upload files。將剛改好檔名的 index.html 拖曳進上傳框，等進度條跑完後，點擊頁面下方的綠色按鈕 Commit changes 完成覆蓋。
-Verification: 回到 Code 頁面時，看到 index.html 的更新時間顯示為 now 或 1 minute ago。
-
-3
-開啟 GitHub Pages 發布設定
-1 分鐘
-在頁面最上方導覽列的最右側，點擊齒輪圖示 Settings。進入設定頁後，在左側選單的「Code and automation」區塊中點擊 Pages。
-Verification: 畫面右側出現「GitHub Pages」設定面板，並顯示 Build and deployment 區塊。
-
-4
-指定 main 分支並儲存部署
-等待約 1–2 分鐘
-在 Build and deployment 下方確認 Source 為 Deploy from a branch；接著在 Branch 下拉選單將 None 改為 main，右側資料夾維持 / (root)，最後點擊 Save。
-Verification: 重新整理 Settings > Pages 頁面（約 1–2 分鐘後），頁面頂端會出現綠色或藍色提示框，顯示 Your site is live at [https://houhsiangsu-cpu.github.io/Resume-Sr-Mgr-Sourcing/](https://houhsiangsu-cpu.github.io/Resume-Sr-Mgr-Sourcing/)。
-
-file:///private/var/folders/sm/0pb9p5sd2lz6jqqzmnvtjs0w0000gn/T/05F0714F-F643-4AE4-9A78-FEE14C33E559/index.html#about
-
-請依照這個版本的網頁，把網頁的背景與圖卡風格的配色做一個改變，我不要大部分留白的顏色
-
-已依照該版本的結構與內容，將原本大面積的淺色留白（bg-slate-50 與 bg-white）全面改為「深邃午夜藍灰 × 琉璃質感深色圖卡」的高階主管視覺配色，讓整頁背景與原本深色系的 Wacom、Wistron、AUO 經歷背景圖卡融為一體：
-
-HTML icon
-dark_theme_index
- HTML 
-配色與圖卡風格調整重點
-全頁深邃午夜背景畫布（消除大面積留白）
-
-將頁面底色由原本的淺灰白改為深午夜藍黑（#060d1a），並疊加多層柔和的天藍光暈（Radial Glow）與低對比微細建築網格紋理（executive-canvas），讓整份履歷具有沉穩的商務科技質感，不再有刺眼的白色留白。
-
-琉璃質感深色圖卡（Dark Slate Glassmorphism）
-
-Professional Profile、Core Competencies、Education、Languages：全面改為深石板灰藍漸層霧面玻璃圖卡（from-slate-900/95 to-slate-800/85 搭配 border-slate-700/75 細邊框與陰影），標題改為高對比純白文字，內文採用柔和銀灰（text-slate-300）提升長時間閱讀舒適度。
-
-三張並排核心成就圖卡（Cost Efficiency / CPSM Certification / Contribution & Achievement）：維持完全對齊的三行等高比例，改以深色琉璃卡片搭配天藍、寶藍、青藍三色左側強調邊條（border-l-4），並將關鍵數字（0.5%~3%、$450M–$600M、30、60+、25% to 6%–7%）以亮藍色系高光突顯。
-
-導覽列、頁首與列印相容性
-
-頂部導覽列與 Hero 區：導覽列改為深色半透明毛玻璃（bg-slate-950/85），Hero 區採用深藍漸層搭配亮天藍職稱標示，按鈕改為藍青漸層質感。
-
-保留乾淨程式碼與 PDF 列印：完整保留 #about、#experience、#skills 頁內跳轉連結、線上 CDN 資源與三張內嵌經歷背景圖；同時在 @media print 中設定列印自動轉回白底黑字，點擊 Save as PDF 時依然清晰省墨。
-
-小提醒：下載 dark_theme_index.html 後，請直接在 Finder 中將檔名改為 index.html 再上傳至 GitHub（避免在瀏覽器開啟後按「另存新檔」導致路徑被改寫）。
-
-請再幫我做修改，將圖卡閱讀的寬度調大，我想要適合網頁閱讀資訊
-
-已將網頁整體版面與各區塊圖卡的閱讀寬度調大，並同步優化桌面端網頁的字級與內距比例：
-
-HTML icon
-dark_theme_index-v2
- HTML 
-寬度與網頁閱讀體驗調整重點
-主版面寬度由 896px 擴展至 1152px（max-w-4xl → max-w-6xl）
-
-全寬圖卡（Professional Profile、Wacom Co., Ltd.）：可閱讀寬度增加約 31%（達 1088px），橫向滑動的 Phase I–III 卡片一次能容納更完整的專案敘述，減少頻繁斷行。
-
-雙欄圖卡（Wistron、AUO、Core Competencies、Education & Languages）：單張卡片寬度由約 404px 提升至 532px（增加 32%），條列式重點閱讀更舒展。
-
-三張並排核心成就圖卡（Cost Efficiency、CPSM Certification、Contribution & Achievement）：單卡寬度由約 260px 擴展至 346px（增加 33%），同時維持三張卡片整齊對齊的高度。
-
-桌面端閱讀字級與留白微調
-
-卡片內文與條列項目的桌面端字級微調為 15px（sm:text-[15px]）搭配 1.625 寬鬆行距，並同步加大雙欄卡片內距（sm:p-7）與項目間距，讓長段落資訊在瀏覽器中更易掃讀。
-
-匯出 PDF 自動適應紙張寬度
-
-在 @media print 樣式中已加入列印寬度重置規則，點擊右上角 Save as PDF 時仍會自動鋪滿 A4 紙張並轉為白底黑字。
-
-下載 dark_theme_index-v2.html 後，直接在 Finder 將檔名改為 index.html 上傳覆蓋至 GitHub 即可生效。
-
-最後，幫我把titile從Sr. Manager of Strategic Sourcing換成Manager of Strategic Sourcing
-
-已將網頁標題與頁首職稱從 Sr. Manager of Strategic Sourcing 更新為 Manager of Strategic Sourcing：
-
-HTML icon
-dark_theme_index-v3
- HTML 
-更新內容說明
-瀏覽器分頁標題（<title>）：已改為 Vincent Su - Manager of Strategic Sourcing
-
-Hero 頁首主副標題（<h2>）：已改為 Manager of Strategic Sourcing
-
-其他部分：完整保留深色琉璃圖卡風格、1152px 寬版網頁閱讀版面與三張對齊的核心成就卡片（Wacom 經歷卡片內部的現職職稱 Sr. Manager, Strategic Sourcing of Engineering 則維持原樣，若需一併調整請隨時告訴我）。
-
-上傳提醒：下載 dark_theme_index-v3.html 後，請直接在 Finder 中將檔名改為 index.html 再上傳覆蓋至 GitHub 即可。
-
-然後再把”About”,”Experience”,”Skills”上下間距調整更大，好讓閱讀者有版寬區格的概念，畫面上不會太壅擠或是雜亂
-
-您的 HTML 網頁檔案已更新完成
-
-HTML icon
-dark_theme_index-v4
- HTML 
-版塊與上下間距優化說明
-大幅拉開「About」、「Experience」、「Skills」與「Education & Languages」之間的垂直距離
-
-將原本僅 48px 的區塊間距（space-y-12），調整為上方 80px + 細緻分隔線 + 下方 64px（共 144px，約原本的 3 倍），讓每個主版塊在視覺上都有明確的「章節區隔」與呼吸空間，瀏覽時不再覺得圖卡全部擠在一起。
-
-建立清晰的視覺層次節奏（區塊內緊密、區塊間疏朗）
-
-同區塊內的圖卡間距：調整為 32px（space-y-8 / mb-8），維持相關內容的群組關聯性。
-
-不同主版塊之間：加入低對比深色細線分隔線（border-t border-slate-800/80）與上下大留白，一眼就能區分四大主題。
-
-優化導覽列點擊跳轉位置（scroll-mt-20 / scroll-mt-24）
-
-點擊上方導覽列的 About、Experience、Skills 時，頁面會精準停在頂部固定導覽列下方並保留充足留白，標題不會緊貼導覽列邊緣。
-
-保留緊湊的 PDF 列印排版
-
-在 @media print 中已設定自動收合多餘的網頁上下留白與分隔線，點擊 Save as PDF 匯出履歷時仍會維持精簡美觀的 A4 頁數。
-
-上傳提醒：下載 dark_theme_index-v4.html 後，請直接在 Finder 中將檔名改為 index.html 再上傳覆蓋至 GitHub 即可。
-
-為何我把網頁上傳到Github時，上方的功能列”About”,”Experience”,”Skills”卻無法執行
-
-出現 ERR_FILE_NOT_FOUND（無法存取你的檔案） 的原因，是你在瀏覽器預覽 HTML 時使用了 Chrome 的「另存新檔（網頁，完整）」，導致瀏覽器自動改寫了檔案內的連結路徑：   
-截圖 2026-11-29 19.53.41.png
-+ 1
-
-導覽列錨點被改寫為本機暫存路徑： 在你上傳的 index_6.html 中，原本的 #about、#experience、#skills 被 Chrome 改寫成了你 Mac 上的暫存路徑（file:///private/var/folders/.../dark_theme_index-v4.html#about）。放到 GitHub 網頁上後，點擊導覽列會試圖讀取本機硬碟檔案，因此遭到瀏覽器封鎖並報錯。   
-index.html
-+ 1
-
-外部樣式與圖示連結被改寫為本機資料夾： 同樣的存檔動作也把 Tailwind CSS、FontAwesome 圖示與字型連結改成了 ./index_files/...，這會導致網頁在線上環境失去部分圖示或排版樣式。   
-index.html
-
-我已為你重新產生一份原始純淨、且已直接命名為 index.html 的檔案（完整保留 #about、#experience、#skills 頁內跳轉錨點與線上 CDN 資源）：   
-dark_theme_index-v4.html
-
-HTML icon
-index
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
@@ -1174,33 +914,48 @@ index
         });
       }
 
+
+      // =========================================================
+      // DEFENSIVE NAVBAR SMOOTH SCROLL & HASH SANITIZER
+      // Guarantees About / Experience / Skills work on GitHub Pages
+      // =========================================================
+      const navLinks = document.querySelectorAll('nav a[href*="#"]');
+      navLinks.forEach((link) => {
+        const rawHref = link.getAttribute('href') || '';
+        const hashIndex = rawHref.indexOf('#');
+        if (hashIndex !== -1) {
+          const cleanHash = rawHref.slice(hashIndex);
+          link.setAttribute('href', cleanHash);
+
+          link.addEventListener('click', function (e) {
+            const targetHash = this.getAttribute('href');
+            if (!targetHash || !targetHash.startsWith('#')) return;
+
+            if (targetHash === '#') {
+              e.preventDefault();
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+              if (window.history && window.history.replaceState) {
+                window.history.replaceState(null, '', window.location.pathname + window.location.search);
+              }
+              return;
+            }
+
+            const targetId = targetHash.slice(1);
+            const targetEl = document.getElementById(targetId);
+            if (targetEl) {
+              e.preventDefault();
+              targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              if (window.history && window.history.replaceState) {
+                window.history.replaceState(null, '', targetHash);
+              }
+            }
+          });
+        }
+      });
+
       // Initialize UI state on page load
       syncActiveUI(0);
     })();
   </script>
 </body>
 </html>
-1
-直接下載純淨版 index.html（切勿在瀏覽器內按 Cmd + S 存檔）
-1 分鐘
-點擊上方檔案卡片右側的下載圖示（或右鍵選擇「另存連結為...」），將檔案直接儲存到 Mac 的「下載項目」資料夾中。請不要在預覽視窗打開後使用瀏覽器的「儲存網頁」功能，以免連結再次被改寫。
-Verification: 在 Finder 中確認下載的檔案名稱為 index.html，且旁邊沒有自動產生 index_files 資料夾。
-
-2
-上傳並覆蓋 GitHub 儲存庫中的舊檔
-2 分鐘
-前往你的 GitHub 儲存庫頁面，點擊 Add file > Upload files，將剛剛下載的 index.html 拖曳上傳（若儲存庫內先前有誤傳的 index_files 資料夾可一併刪除），接著在頁面下方點擊 Commit changes 完成更新。
-Verification: 在 GitHub 網頁上點開 index.html 檢視原始碼，確認導覽列連結顯示為 href="#about" 而非 file:/// 開頭的本機路徑。
-
-3
-重新整理 GitHub Pages 並測試導覽列
-1 分鐘
-等待約 30–60 秒讓 GitHub Pages 自動部署完成後，在瀏覽器開啟你的履歷網址並按 Cmd + Shift + R 強制重新整理，依序點擊上方的 About、Experience、Skills 測試頁面滑動。
-Verification: 點擊三個導覽項目時，畫面會平滑捲動至對應區塊，網址列後方僅加上 #about、#experience 或 #skills，不再出現錯誤畫面。
-
-
-
-
-
-Gemini is AI and can make mistakes.
-
